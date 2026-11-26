@@ -2,18 +2,18 @@
    Dates are "days ago" so the profiles always look current. */
 window.C21_STUDENTS = [
   {
-    id: 'jaxon', login: 'jaxon-c21', name: 'Jaxon Reid', age: 14, stage: 'Builder', color: '#38bdf8',
+    id: 'jaxon', login: 'jaxon-c21', name: 'Jaxon Reid', stage: 'Builder', color: '#38bdf8',
     focus: 'Sports science for the local footy club',
     bio: 'Sports science nerd. Building tools for my local footy club so the coaches can stop using whiteboards.',
     followers: 31, following: 18,
     headline: "Hey, I'm Jaxon 🏉",
-    about: 'Most of what I build is for the Mount Martha U15s: stats, sprint times and recovery. If a coach asks for it twice, I make a tool for it.',
+    about: 'Most of what I build is for the Mount Martha juniors: stats, sprint times and recovery. If a coach asks for it twice, I make a tool for it.',
     activity: { seed: 7, rate: 0.62, peak: 9 },
     mentors: [{ id: 'priya', note: 'Python' }, { name: 'Coach Dana' }],
     pinned: ['footy-stats', 'sprint-timer', 'recovery-tracker', 'surf-fit-drills'],
     programs: { 'Time management': 68, 'Financial literacy & blockchain': 52, 'Reflection & portfolio': 74 },
     repos: [
-      { name: 'footy-stats', language: 'Python', stars: 9, created: 160, w: 5, description: 'Live stat tracking for the U15s from a phone on the boundary: disposals, tackles, goals.' },
+      { name: 'footy-stats', language: 'Python', stars: 9, created: 160, w: 5, description: 'Live stat tracking for the juniors from a phone on the boundary: disposals, tackles, goals.' },
       { name: 'sprint-timer', language: 'C++', stars: 3, created: 70, w: 3, description: 'Two laser gates and an Arduino. 20m sprint times to the nearest hundredth.' },
       { name: 'recovery-tracker', language: 'JavaScript', stars: 4, created: 110, w: 2, description: 'Sleep, soreness and training load for the team, with a weekly report for each player.' },
       { name: 'surf-fit-drills', language: 'Markdown', stars: 6, created: 40, w: 1, description: 'Surf lifesaving drills for C21 Fit, written up and tested on Mount Martha beach.' }
@@ -34,12 +34,12 @@ window.C21_STUDENTS = [
     ]
   },
   {
-    id: 'priya', login: 'priya-c21', name: 'Priya Nair', age: 16, stage: 'Founder', color: '#a3e635',
+    id: 'priya', login: 'priya-c21', name: 'Priya Nair', stage: 'Founder', color: '#a3e635',
     focus: 'Robots that look after gardens',
     bio: 'Robots that look after gardens. Currently teaching a mower the difference between kikuyu and native grasses.',
     followers: 64, following: 27,
     headline: "Hi, I'm Priya 🌱🤖",
-    about: 'I build landscaping robots. My fund unlocks in two years and I want a small business by then: robot care for native gardens on the Peninsula.',
+    about: 'I build landscaping robots. My savings are building up and I want a small business ready to launch with them: robot care for native gardens on the Peninsula.',
     activity: { seed: 13, rate: 0.8, peak: 13 },
     mentors: [{ name: 'Ravi, landscape engineer' }],
     pinned: ['mowbot', 'weed-spotter', 'drip-brain', 'garden-map'],
@@ -47,8 +47,8 @@ window.C21_STUDENTS = [
     repos: [
       { name: 'mowbot', language: 'C++', stars: 18, created: 300, w: 5, description: 'Autonomous mower for native gardens. GPS fence, bump sensors, and it avoids anything on the keep list.' },
       { name: 'weed-spotter', language: 'Python', stars: 12, created: 140, w: 4, description: 'A camera and a small vision model that tells weeds from natives. 91% on 1,200 test photos.' },
-      { name: 'drip-brain', language: 'C++', stars: 8, created: 200, w: 2, description: 'Soil-moisture irrigation controller. Cut water use on the campus beds by about a third.' },
-      { name: 'garden-map', language: 'JavaScript', stars: 5, created: 60, w: 2, description: 'Every bed on campus: what is planted, when it was watered, what the robot did.' }
+      { name: 'drip-brain', language: 'C++', stars: 8, created: 200, w: 2, description: 'Soil-moisture irrigation controller. Cut water use on the hub garden beds by about a third.' },
+      { name: 'garden-map', language: 'JavaScript', stars: 5, created: 60, w: 2, description: 'Every bed at the hub: what is planted, when it was watered, what the robot did.' }
     ],
     explorers: [
       { ago: 3, title: 'Landscaping crew, Mornington', note: 'A day with a crew of four. Edging takes them longer than mowing, so that is my next target.' },
@@ -62,13 +62,13 @@ window.C21_STUDENTS = [
     ],
     sips: [
       { ago: 70, id: 'SIP-012', title: 'Robotics bench in the shed', status: 'accepted', note: 'A proper bench, tools and a parts budget anyone can use.' },
-      { ago: 9, id: 'SIP-016', title: 'Native-only planting on campus', status: 'voting', note: 'Less water, more wildlife, and easier for the robots.' }
+      { ago: 9, id: 'SIP-016', title: 'Native-only planting at the hub', status: 'voting', note: 'Less water, more wildlife, and easier for the robots.' }
     ]
   },
   {
-    id: 'lachie', login: 'lachie-c21', name: 'Lachie Brooks', age: 15, stage: 'Builder', color: '#fde047',
+    id: 'lachie', login: 'lachie-c21', name: 'Lachie Brooks', stage: 'Builder', color: '#fde047',
     focus: 'Helping people sleeping rough on the Peninsula',
-    bio: 'Working out how a 15-year-old can actually help people sleeping rough on the Peninsula. Mostly listening, then building small useful things.',
+    bio: 'Working out how a young person can actually help people sleeping rough on the Peninsula. Mostly listening, then building small useful things.',
     followers: 42, following: 35,
     headline: "G'day, I'm Lachie 🧡",
     about: 'I volunteer on the soup van and build simple tools for the people and services there. Everything is checked with the people it is meant to help before it ships.',
@@ -94,16 +94,16 @@ window.C21_STUDENTS = [
     ],
     sips: [
       { ago: 45, id: 'SIP-015', title: 'Community Lunch leftovers to the soup van', status: 'accepted', note: 'Leftovers are packed and dropped off on Thursday nights.' },
-      { ago: 5, id: 'SIP-019', title: 'A service day each term', status: 'discussion', note: 'The whole school volunteers somewhere local for a day.' }
+      { ago: 5, id: 'SIP-019', title: 'A service day each term', status: 'discussion', note: 'The whole community volunteers somewhere local for a day.' }
     ]
   },
   {
-    id: 'sofia', login: 'sofia-c21', name: 'Sofia Mendes', age: 12, stage: 'Builder', color: '#c084fc',
+    id: 'sofia', login: 'sofia-c21', name: 'Sofia Mendes', stage: 'Builder', color: '#c084fc',
     focus: 'Making games about the ocean',
     bio: 'I make small games about the ocean. Godot, pixel art, and too many sound effects.',
     followers: 57, following: 40,
     headline: "Hi! I'm Sofia 🎮🐚",
-    about: 'My games are set in the rockpools at Mount Martha. I playtest everything with the younger learners because they are the most honest critics.',
+    about: 'My games are set in the rockpools at Mount Martha. I playtest everything with the Explorers because they are the most honest critics.',
     activity: { seed: 41, rate: 0.7, peak: 11 },
     mentors: [{ name: 'Tom, game developer' }],
     pinned: ['tidepool-quest', 'pixel-pals', 'jam-2026', 'sfx-bucket'],
@@ -111,7 +111,7 @@ window.C21_STUDENTS = [
     repos: [
       { name: 'tidepool-quest', language: 'GDScript', stars: 21, created: 210, w: 5, description: 'Puzzle-platformer in the Mount Martha rockpools. You are a hermit crab looking for a bigger shell.' },
       { name: 'pixel-pals', language: 'Lua', stars: 11, created: 150, w: 2, description: 'Free sprite pack: 64 sea creatures in 16×16. Used in three other learners\' games.' },
-      { name: 'jam-2026', language: 'GDScript', stars: 6, created: 75, w: 2, description: '48-hour game jam entry, "Low Tide". Came third in the under-15s.' },
+      { name: 'jam-2026', language: 'GDScript', stars: 6, created: 75, w: 2, description: '48-hour game jam entry, "Low Tide". Came third in the youth division.' },
       { name: 'sfx-bucket', language: 'Markdown', stars: 2, created: 30, w: 1, description: 'Sound effects recorded on Explorers Days: waves, gulls, one very angry seagull.' }
     ],
     explorers: [
@@ -121,7 +121,7 @@ window.C21_STUDENTS = [
     ],
     reflections: [
       { ago: 6, title: 'Week 45: the crab can finally change shells', note: 'Took three tries. The animation was the hard part, not the code.' },
-      { ago: 13, title: 'Week 44: playtest with the seven-year-olds', note: 'Nobody found the jump button. Making it bigger.' },
+      { ago: 13, title: 'Week 44: playtest with the Explorers', note: 'Nobody found the jump button. Making it bigger.' },
       { ago: 20, title: 'Week 43: cut two levels', note: 'The game got better when it got shorter.' }
     ],
     sips: [
@@ -129,7 +129,7 @@ window.C21_STUDENTS = [
     ]
   },
   {
-    id: 'ruby', login: 'ruby-c21', name: 'Ruby Chen', age: 8, stage: 'Explorer', color: '#fdba74',
+    id: 'ruby', login: 'ruby-c21', name: 'Ruby Chen', stage: 'Explorer', color: '#fdba74',
     focus: 'Bugs, birds and a bug-hotel camera',
     bio: 'I like bugs. I built a bug hotel and a camera that watches it.',
     followers: 22, following: 9,
@@ -154,7 +154,7 @@ window.C21_STUDENTS = [
       { ago: 13, title: 'Week 44: I drew 4 new birds', note: 'The wattlebird was the hardest.' }
     ],
     sips: [
-      { ago: 8, id: 'SIP-021', title: 'A school pet chicken', status: 'discussion', note: 'Chickens eat bugs and lay eggs and they are nice.' }
+      { ago: 8, id: 'SIP-021', title: 'A hub pet chicken', status: 'discussion', note: 'Chickens eat bugs and lay eggs and they are nice.' }
     ]
   }
 ];

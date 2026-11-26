@@ -1,6 +1,6 @@
 ## Hi, I'm Your Name 👋
 
-I learn at **[Consensus21.School](https://consensus21.school)**, Campus 01, Mount Martha.
+I build at **[Consensus21](https://consensus21.school)**, Hub 01, Mount Martha.
 
 - 🔭 Working on: _your current project_
 - 🌱 Learning: _what you're learning right now_
@@ -16,5 +16,5 @@ How this repo works
 - projects/     notes on what you're building (the code itself lives in its own repos)
 - reflections/  one file per week, written on Fridays
 - explorers/    one file per Explorers Day Out
-- sips/         School Improvement Proposals you've written
+- sips/         Shared Improvement Proposals you've written
 -->

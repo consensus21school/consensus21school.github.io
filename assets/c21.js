@@ -9,20 +9,20 @@
     sip:       { label: 'Governance',  color: '#fde047' },
     pbl:       { label: 'Projects',    color: '#fb7185' },
     community: { label: 'Community',   color: '#2dd4bf' },
-    unschool:  { label: 'Self-directed', color: '#94a3b8' }
+    open:      { label: 'Self-directed', color: '#94a3b8' }
   };
 
   const INFO = {
     'C21 Fit': 'Start the day moving. Run, stretch, swim, play. A clear head first, then the work.',
-    'Explorers Day Out': 'Off campus for the day: workshops, farms, labs, studios, the beach, local businesses. Learners plan the trip, run the budget and log it in their Git portfolio as an Explorer entry.',
-    'Time Management': 'Core program. Learners run their own digital calendar, prioritise tasks, audit where their hours went and share their schedule with mentors and parents.',
+    'Explorers Day Out': 'Out of the hub for the day: workshops, farms, labs, studios, the beach, local businesses. Learners plan the trip, run the budget and log it in their Git portfolio as an Explorer entry.',
+    'Time Management': 'Core program. Learners run their own digital calendar, prioritise tasks, audit where their hours went and share their schedule with guides and parents.',
     'AI Prompt Engineers': 'Learning to work with AI as a tool: writing good prompts, checking outputs, building small things with it and knowing when not to trust it.',
     'Financial Literacy': 'Core program. The history of money, public and private keys, holding your own keys safely, how a transaction settles on mainnet and how to read a blockchain.',
-    'SIP Discussion': 'School Improvement Proposals. Anyone, including any learner, can propose a change to how the school works. This hour is for drafting, debating and voting on SIPs.',
-    'Reflection / Digital Portfolio': 'Core program. Write up the week, commit reflections and project progress to your Git repo. This record replaces report cards.',
-    'Problem Based Learning': 'Real problems, real projects. Learners set their own direction with mentors and prove what they know by finishing things, not by sitting exams.',
-    'Community Lunch': 'Everyone eats together: learners, mentors, visiting parents. Older and younger learners mix, which is where a lot of the mentoring actually happens.',
-    'Unschool After-hours': 'Optional, self-directed time on campus. Keep building, follow a rabbit hole, help someone else with their project.'
+    'SIP Discussion': 'Shared Improvement Proposals. Anyone, including any learner, can propose a change to how Consensus21 works. This hour is for drafting, debating and voting on SIPs.',
+    'Reflection / Digital Portfolio': 'Core program. Write up the week, commit reflections and project progress to your Git repo. This record is your track record.',
+    'Problem Based Learning': 'Real problems, real projects. Learners set their own direction with guides and prove what they know by finishing things, not by sitting exams.',
+    'Community Lunch': 'Everyone eats together: learners, guides, mentors, visiting parents. Newer and more experienced learners mix, which is where a lot of the mentoring actually happens.',
+    'Open Studio': 'Optional, self-directed time at the hub. Keep building, follow a rabbit hole, help someone else with their project.'
   };
 
   const DEFAULT_WEEK = {
@@ -38,7 +38,7 @@
       { day: 4, start: 10, end: 11, title: 'Reflection / Digital Portfolio', type: 'core' },
       ...[1, 2, 3, 4].map(d => ({ day: d, start: 11, end: 13, title: 'Problem Based Learning', type: 'pbl' })),
       ...[1, 2, 3, 4].map(d => ({ day: d, start: 13, end: 14, title: 'Community Lunch', type: 'community' })),
-      ...[1, 2, 3, 4].map(d => ({ day: d, start: 14, end: 17, title: 'Unschool After-hours', type: 'unschool' }))
+      ...[1, 2, 3, 4].map(d => ({ day: d, start: 14, end: 17, title: 'Open Studio', type: 'open' }))
     ]
   };
 
@@ -51,8 +51,8 @@
   }
   function range(b) { return fmt(b.start) + ' – ' + fmt(b.end); }
 
-  // Current day/time on campus (Mount Martha, VIC)
-  function campusNow() {
+  // Current day/time at the hub (Mount Martha, VIC)
+  function hubNow() {
     const parts = new Intl.DateTimeFormat('en-AU', {
       timeZone: 'Australia/Melbourne', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false
     }).formatToParts(new Date());
@@ -108,7 +108,7 @@
     });
 
     const blockEls = week.blocks.map(b => {
-      const t = types[b.type] || TYPES.unschool;
+      const t = types[b.type] || TYPES.open;
       const el = document.createElement('button');
       el.type = 'button';
       el.className = 'tt-block t-' + b.type + (b.end - b.start <= 1 ? ' short' : '');
@@ -125,7 +125,7 @@
     const legend = root.querySelector('.tt-legend');
     const used = [...new Set(week.blocks.map(b => b.type))];
     used.forEach(k => {
-      const t = types[k] || TYPES.unschool;
+      const t = types[k] || TYPES.open;
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'tt-chip';
@@ -163,7 +163,7 @@
       if (active === el) { active = null; detail.hidden = true; return; }
       active = el;
       el.classList.add('sel');
-      const t = types[b.type] || TYPES.unschool;
+      const t = types[b.type] || TYPES.open;
       detail.style.setProperty('--c', t.color);
       detail.innerHTML = `
         <div class="tt-d-type"><i></i>${esc(t.label)}</div>
@@ -180,7 +180,7 @@
     nowLine.className = 'tt-now';
     const status = root.querySelector('.tt-status');
     function tick() {
-      const now = campusNow();
+      const now = hubNow();
       const di = week.days.indexOf(now.day);
       cols.forEach((c, i) => c.classList.toggle('today', i === di));
       blockEls.forEach(({ b, el }) => el.classList.toggle('live', b.day === di && now.hour >= b.start && now.hour < b.end));
@@ -193,9 +193,9 @@
       const next = week.blocks
         .filter(b => b.day === di && b.start > now.hour)
         .sort((a, b) => a.start - b.start)[0];
-      if (live) status.innerHTML = `<span class="pulse"></span>Now on campus: <b>${esc(live.b.title)}</b>` + (next ? ` <span class="muted">· next ${esc(next.title)} at ${fmt(next.start)}</span>` : '');
-      else if (next) status.innerHTML = `<span class="pulse off"></span>Up next on campus: <b>${esc(next.title)}</b> at ${fmt(next.start)}`;
-      else status.innerHTML = `<span class="pulse off"></span>Campus is quiet right now. Mount Martha time ${fmt(Math.floor(now.hour * 4) / 4)}`;
+      if (live) status.innerHTML = `<span class="pulse"></span>Now at the hub: <b>${esc(live.b.title)}</b>` + (next ? ` <span class="muted">· next ${esc(next.title)} at ${fmt(next.start)}</span>` : '');
+      else if (next) status.innerHTML = `<span class="pulse off"></span>Up next at the hub: <b>${esc(next.title)}</b> at ${fmt(next.start)}`;
+      else status.innerHTML = `<span class="pulse off"></span>The hub is quiet right now. Mount Martha time ${fmt(Math.floor(now.hour * 4) / 4)}`;
       return di;
     }
     const di = tick();
@@ -219,13 +219,13 @@
       d.setDate(d.getDate() + ((dayIdx[dname] - d.getDay() + 7) % 7));
       const ymd = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
       const t = h => pad(Math.floor(h)) + pad(Math.round((h % 1) * 60)) + '00';
-      lines.push('BEGIN:VEVENT', 'UID:c21-' + i + '-' + ymd + '@consensus21.school', 'DTSTAMP:' + stamp,
+      lines.push('BEGIN:VEVENT', 'UID:c21-' + i + '-' + ymd + '@consensus21', 'DTSTAMP:' + stamp,
         'DTSTART;TZID=Australia/Melbourne:' + ymd + 'T' + t(b.start),
         'DTEND;TZID=Australia/Melbourne:' + ymd + 'T' + t(b.end),
         'RRULE:FREQ=WEEKLY;BYDAY=' + byday[dname],
         'SUMMARY:' + b.title,
         'DESCRIPTION:' + (b.note || INFO[b.title] || '').replace(/[,;]/g, '\\$&'),
-        'LOCATION:Consensus21 Campus 01\\, 370 Craigie Road\\, Mount Martha VIC 3934',
+        'LOCATION:Consensus21 Hub 01\\, 370 Craigie Road\\, Mount Martha VIC 3934',
         'END:VEVENT');
     });
     lines.push('END:VCALENDAR');

@@ -1,6 +1,6 @@
 # SIP-___: title
 
-_A School Improvement Proposal. Anyone in the community, including any learner, can write one. Copy this file to `sip-short-name.md`, fill it in, commit it, and bring it to Thursday's SIP Discussion._
+_A Shared Improvement Proposal. Anyone in the community, including any learner, can write one. Copy this file to `sip-short-name.md`, fill it in, commit it, and bring it to Thursday's SIP Discussion._
 
 - **Author:** @your-username
 - **Status:** draft | discussion | voting | accepted | rejected | withdrawn

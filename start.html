@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Start your journey · Consensus21.School</title>
+<title>Start your journey · Consensus21</title>
 <meta name="description" content="Set up your Consensus21 learner profile and portfolio on GitHub in a few minutes.">
 <meta name="theme-color" content="#081b2a">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -47,7 +47,7 @@ td { color: var(--text-2); }
 <div class="stars" aria-hidden="true"></div>
 <nav class="nav">
   <div class="nav-in">
-    <a class="brand" href="index.html"><img src="assets/icon-192.png" alt=""><span>Consensus21<b>.School</b></span></a>
+    <a class="brand" href="index.html"><img src="assets/icon-192.png" alt=""><span>Consensus<b>21</b></span></a>
     <div class="nav-links">
       <a href="index.html#week">The week</a>
       <a href="profile.html">Sample profile</a>
@@ -60,7 +60,7 @@ td { color: var(--text-2); }
   <header class="head">
     <div>
       <div class="eyebrow">Learner template</div>
-      <h1>Start your learning journey</h1>
+      <h1>Start your journey</h1>
       <p class="lede">Your portfolio lives in Git, in a repository you own. Set it up once and everything you commit (projects, reflections, Explorers Days, SIPs) shows up on your Consensus21 profile.</p>
       <div class="ctas">
         <a class="btn" href="https://github.com/signup" target="_blank" rel="noopener">Create a GitHub account</a>
@@ -90,8 +90,8 @@ git add . && git commit -m "Join Consensus21" && git push</pre><button type="but
     <section class="card" style="--c:#2dd4bf">
       <div class="n">STEP 03</div>
       <h2>Fill in <code>c21.json</code></h2>
-      <p>Your name, stage, mentors and a sentence about you. Then open your profile:</p>
-      <div class="code"><pre>https://consensus21.school/profile.html?u=YOUR-USERNAME</pre><button type="button">Copy</button></div>
+      <p>Your name, stage, mentors and a sentence about you. Then open your profile on this site:</p>
+      <div class="code"><pre id="profileUrl">profile.html?u=YOUR-USERNAME</pre><button type="button">Copy</button></div>
     </section>
 
     <section class="card" style="--c:#38bdf8">
@@ -111,7 +111,7 @@ git add . && git commit -m "Join Consensus21" && git push</pre><button type="but
 ├── <b>projects/</b> <span>· a note on each thing you're building (the code lives in its own repos)</span><br>
 ├── <b>reflections/</b> <span>· one file a week, written on Fridays · TEMPLATE.md</span><br>
 ├── <b>explorers/</b> <span>· one file per Explorers Day Out · TEMPLATE.md</span><br>
-└── <b>sips/</b> <span>· School Improvement Proposals you write · SIP-TEMPLATE.md</span>
+└── <b>sips/</b> <span>· Shared Improvement Proposals you write · SIP-TEMPLATE.md</span>
       </div>
     </section>
 
@@ -127,7 +127,7 @@ git add . && git commit -m "Join Consensus21" && git push</pre><button type="but
         <tr><td><code>programs</code></td><td>Progress (0–100) in each core program. Agree the numbers with your mentor.</td></tr>
         <tr><td><code>explorers</code>, <code>reflections</code></td><td>A list of <code>{ date, title, path, note }</code>. <code>path</code> points at the markdown file in your repo.</td></tr>
         <tr><td><code>sips</code></td><td>A list of <code>{ id, title, status, note, path }</code>. Status: draft, discussion, voting, accepted, rejected or withdrawn.</td></tr>
-        <tr><td><code>week</code></td><td><code>null</code> for the default week, or your own: <code>{ "days": [...], "start": 8, "end": 17, "blocks": [{ "day": 0, "start": 9, "end": 15, "title": "Explorers Day Out", "type": "explore", "note": "optional" }] }</code>. Types: fit, explore, core, ai, sip, pbl, community, unschool.</td></tr>
+        <tr><td><code>week</code></td><td><code>null</code> for the default week, or your own: <code>{ "days": [...], "start": 8, "end": 17, "blocks": [{ "day": 0, "start": 9, "end": 15, "title": "Explorers Day Out", "type": "explore", "note": "optional" }] }</code>. Types: fit, explore, core, ai, sip, pbl, community, open.</td></tr>
       </table>
     </section>
   </div>
@@ -136,7 +136,7 @@ git add . && git commit -m "Join Consensus21" && git push</pre><button type="but
 <footer class="site">
   <div class="wrap">
     <div class="foot-bottom" style="padding-top:0">
-      <p>&copy; 2026 Consensus21.School</p>
+      <p>&copy; 2026 Consensus21</p>
       <p><a href="index.html">Home</a> · <a href="profile.html">Profiles</a></p>
     </div>
   </div>
@@ -144,6 +144,8 @@ git add . && git commit -m "Join Consensus21" && git push</pre><button type="but
 
 <script src="assets/c21.js?v=3"></script>
 <script>
+// show the profile address for wherever this site is hosted
+document.getElementById('profileUrl').textContent = new URL('profile.html?u=YOUR-USERNAME', location.href).href;
 document.getElementById('icsBtn').addEventListener('click', () => C21.downloadICS());
 document.querySelectorAll('.code button').forEach(b => b.addEventListener('click', () => {
   navigator.clipboard.writeText(b.previousElementSibling.textContent).then(() => {

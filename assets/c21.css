@@ -164,7 +164,7 @@ section { position: relative; }
 .tt-time { font: 500 11.5px var(--mono); color: color-mix(in srgb, var(--c) 70%, white); opacity: .9; }
 .tt-block.short { padding-top: 6px; padding-bottom: 6px; }
 .tt-block.short .tt-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.tt-block.t-unschool { border-style: dashed; border-left-style: solid; }
+.tt-block.t-open { border-style: dashed; border-left-style: solid; }
 .tt-block.t-explore {
   background:
     radial-gradient(120% 60% at 20% 0%, rgba(56,189,248,.35), transparent 60%),

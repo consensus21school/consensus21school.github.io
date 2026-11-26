@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Learner profile · Consensus21.School</title>
-<meta name="description" content="A Consensus21 learner profile, built from their own Git history: projects, reflections, Explorers Days and School Improvement Proposals.">
+<title>Learner profile · Consensus21</title>
+<meta name="description" content="A Consensus21 learner profile, built from their own Git history: projects, reflections, Explorers Days and Shared Improvement Proposals.">
 <meta name="theme-color" content="#081b2a">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -177,7 +177,7 @@
 
 <nav class="nav">
   <div class="nav-in">
-    <a class="brand" href="index.html"><img src="assets/icon-192.png" alt=""><span>Consensus21<b>.School</b></span></a>
+    <a class="brand" href="index.html"><img src="assets/icon-192.png" alt=""><span>Consensus<b>21</b></span></a>
     <div class="nav-links">
       <a href="index.html#week">The week</a>
       <a href="index.html#journey">Journey</a>
@@ -200,7 +200,7 @@
 <section class="wrap directory" id="directory" hidden>
   <div class="eyebrow">Learner profiles</div>
   <h1 class="h2">Meet some Consensus21 learners</h1>
-  <p class="lede">Every learner's profile is built from their own Git history: projects, reflections, Explorers Days and SIPs. These five are examples of what that looks like at different ages and on very different projects.</p>
+  <p class="lede">Every learner's profile is built from their own Git history: projects, reflections, Explorers Days and SIPs. These five are examples of what that looks like at different stages and on very different projects.</p>
   <div id="dirNote" style="margin-top:20px"></div>
   <div class="dir-grid" id="dirGrid"></div>
   <form class="dir-look" id="dirLook"><span>Already set up? Look up a learner's GitHub:</span>
@@ -255,7 +255,7 @@
     </section>
 
     <section class="panel" id="p-sips" hidden>
-      <div class="block"><h3 class="h3">School Improvement Proposals <small>sips/</small></h3><div id="sipList"></div></div>
+      <div class="block"><h3 class="h3">Shared Improvement Proposals <small>sips/</small></h3><div id="sipList"></div></div>
     </section>
   </main>
 </div>
@@ -264,7 +264,7 @@
   <div class="wrap">
     <div class="foot-bottom" style="padding-top:0">
       <p>Profiles are built from each learner's own public Git history and <span class="mono">c21.json</span>.</p>
-      <p><a href="start.html">Start yours</a> · <a href="index.html">Consensus21.School</a></p>
+      <p><a href="start.html">Start yours</a> · <a href="index.html">Consensus21</a></p>
     </div>
   </div>
 </footer>
@@ -305,7 +305,7 @@ function studentData(st) {
   for (let i = 364; i >= 0; i--) {
     const day = new Date(); day.setDate(day.getDate() - i);
     const wd = day.getDay(), r = rnd();
-    const holiday = (i > 300 && i < 330) || (i > 120 && i < 134); // school breaks
+    const holiday = (i > 300 && i < 330) || (i > 120 && i < 134); // breaks
     let count = 0;
     if (wd > 0 && wd < 6 && !holiday && r < st.activity.rate) count = 1 + Math.floor(rnd() * st.activity.peak);
     else if (r < 0.08) count = 1 + Math.floor(rnd() * 2);
@@ -344,7 +344,7 @@ function studentData(st) {
       followers: st.followers, following: st.following, html_url: '#', blog: '', location: 'Mount Martha, VIC' },
     repos, contributions, total: contributions.reduce((a, c) => a + c.count, 0), events,
     c21: {
-      name: st.name, stage: st.stage + ' · age ' + st.age, campus: 'Campus 01 · Mount Martha', mentors: st.mentors,
+      name: st.name, stage: st.stage, hub: 'Hub 01 · Mount Martha', mentors: st.mentors,
       pinned: st.pinned, headline: st.headline, about: st.about, programs: st.programs,
       explorers: withDate(st.explorers), reflections: withDate(st.reflections), sips: st.sips
     }
@@ -352,7 +352,7 @@ function studentData(st) {
 }
 
 function renderDirectory() {
-  document.title = 'Learners · Consensus21.School';
+  document.title = 'Learners · Consensus21';
   document.querySelector('.pbar').hidden = true;
   document.querySelector('.layout').hidden = true;
   const dir = $('directory');
@@ -363,7 +363,7 @@ function renderDirectory() {
       <img src="assets/students/${st.id}.svg?v=2" alt="" width="88" height="88">
       <div><h3>${esc(st.name)}</h3><span class="mono">@${esc(st.login)}</span>
       <p>${esc(st.focus)}</p>
-      <div class="lmeta"><span class="stage sm">${esc(st.stage)}</span><span>age ${st.age}</span><span>${st.repos.length} projects</span></div></div>
+      <div class="lmeta"><span class="stage sm">${esc(st.stage)}</span><span>${st.repos.length} projects</span></div></div>
     </a>`).join('');
 }
 
@@ -424,7 +424,7 @@ function render(D, u) {
   const user = D.user, c = D.c21 || {};
   const name = c.name || user.name || user.login;
   const repoBase = D.sample ? null : `https://github.com/${user.login}/${(c._repo || user.login)}/blob/HEAD/`;
-  document.title = `${name} · Consensus21.School`;
+  document.title = `${name} · Consensus21`;
 
   // side
   const mentors = (c.mentors || []).map(m => {
@@ -443,7 +443,7 @@ function render(D, u) {
     <a class="btn ghost" href="${D.sample ? 'start.html' : esc(user.html_url)}" ${D.sample ? '' : 'target="_blank" rel="noopener"'}>${D.sample ? 'Make your own' : 'View on GitHub'}</a>
     <ul class="meta">
       <li>${I.people}<span><b>${user.followers}</b> followers · <b>${user.following}</b> following</span></li>
-      <li>${I.org}<span>${esc(c.campus || user.company || 'Consensus21.School')}</span></li>
+      <li>${I.org}<span>${esc(c.hub || c.campus || user.company || 'Consensus21')}</span></li>
       ${user.location ? `<li>${I.pin}<span>${esc(user.location)}</span></li>` : ''}
       ${mentors ? `<li>${I.mentor}<span>Mentors: ${mentors}</span></li>` : ''}
       ${blog ? `<li>${I.link}<a href="${esc(blog)}" target="_blank" rel="noopener">${esc(user.blog)}</a></li>` : ''}
